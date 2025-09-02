@@ -3,9 +3,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Habbit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa&display=swap" rel="stylesheet">
+    <link href="css/reset.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
 </head>
 <body>
-    
+
+    <div class="container">
+
+            <aside>
+                <a href="/" class="logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="none"><path fill="#B8B8FF" d="M13.278 20.318c.822-3.068 3.976-6.222 7.044-7.044l19.129-5.127c3.068-.822 4.889.999 4.067 4.067l-5.127 19.13c-.822 3.067-3.976 6.221-7.044 7.044l-19.13 5.126c-3.067.822-4.888-.998-4.066-4.067z"/><path fill="#5051F9" d="M5.609 12.65c.822-3.069 3.976-6.223 7.044-7.045L31.783.479c3.067-.823 4.888.998 4.066 4.066l-5.126 19.13c-.823 3.067-3.976 6.221-7.045 7.044L4.55 35.845c-3.068.822-4.889-.998-4.067-4.067z"/></svg>Habbit
+                </a>
+                <ul class="nav-list"></ul>
+                <button class="btn-add" onclick="toggleModal()">
+                    <img src="img/add-ico.svg" alt="">
+                </button>
+            </aside>
+            
+            <main>
+                <div class="main-top">
+                    <div>
+                        <h1></h1>
+                    </div>
+                    <div class="progress">
+                        <div class="progress__top">
+                            <div class="progress__top-title">Прогресс</div>
+                            <div class="progress__top-percent"></div>
+                        </div>
+                        <div class="progress__bar">
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="habits-list"></div>
+                <div class="habits-item habits-item--form">
+                    <div class="habits-item__day">День 3</div>
+                    <form class="habits-item__bl" onsubmit="addDays(event)">
+                        <input type="text" name="comment" placeholder="Комментарий">
+                        <input type="submit" value="Готово">
+                    </form>
+                </div>
+            </main>
+        
+    </div>
+
+    <div class="modal d-none">
+        <div class="modal-wrap">
+            <div class="modal__title">Новая привычка</div>
+            <button class="modal__close" onclick="toggleModal()">
+                <img src="img/close-ico.svg" alt="">
+            </button>
+            <div class="modal__icons">
+                <div class="modal__icons-title">Иконка</div>
+                <ul class="modal__icons-list">
+                    <li>
+                        <button class="active" onclick="setIcon(this, 'habbit-ico1')">
+                            <img src="img/habbit-ico1.svg" alt="">
+                        </button>
+                    </li>
+                    <li>
+                        <button onclick="setIcon(this, 'habbit-ico2')">
+                            <img src="img/habbit-ico2.svg" alt="">
+                        </button>
+                    </li>
+                    <li>
+                        <button onclick="setIcon(this, 'habbit-ico3')">
+                            <img src="img/habbit-ico3.svg" alt="">
+                        </button>
+                    </li>
+                </ul>
+            </div>
+            <form class="modal__form" onsubmit="addHabbit(event)">
+                <input type="text" name="name" placeholder="Название">
+                <input type="text" name="purpose" placeholder="Цель">
+                <input type="hidden" name="icon" value="habbit-ico1">
+                <input type="submit" value="Добавить">
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
 </body>
 </html>
